@@ -4,13 +4,10 @@
 
 <h1 align="center">知时 Zhishi</h1>
 
-<h4 align="center"><strong>简体中文</strong> | <a href="README.md">English</a></h4>
+<h4 align="center"><strong>简体中文</strong> | <a href="README_EN.md">English</a></h4>
 
-<div align="center">
-[![License](https://img.shields.io/github/license/xiaoxueblog/zhishi)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/xiaoxueblog/zhishi)](https://gitee.com/xiaoxueblog/zhishi/releases)
-[![Stars](https://img.shields.io/github/stars/xiaoxueblog/zhishi)](https://gitee.com/xiaoxueblog/zhishi/stargazers)
-[![Forks](https://img.shields.io/github/forks/xiaoxueblog/zhishi)](https://gitee.com/xiaoxueblog/zhishi/forks)
+
+
 **你的时间，值得被认真对待。**
 
 
@@ -29,7 +26,7 @@
 - 🖥️ **macOS 深度集成** — 原生菜单栏本地化、⌘Q 退出确认、Cmd+H 隐藏、原生通知
 - ⌨️ **快捷键** — ⌘N 新建事件、⌘T 跳转今天、⌘← → 切换周期、⌘1/2/3 切换视图
 - 💾 **本地存储** — SQLite 数据库，数据完全保存在本地，无需联网，隐私安全
-- 🏷️ **自定义假日** — 支持导入自定义假日数据，结合第三方 API 获取法定假日
+- 🏷️ **自定义假日** — 支持自定义假日数据
 - ⚙️ **个性化设置** — 事件显示风格、周起始日、农历开关、应用图标自定义
 
 ## 安装
@@ -119,7 +116,7 @@ dotnet run --project src/Zhishi
 
 ## 项目结构
 
-```
+```sh
 Zhishi/
 ├── src/
 │   ├── Zhishi/              # UI 层 — Avalonia 12 桌面应用入口
