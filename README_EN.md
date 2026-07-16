@@ -6,24 +6,6 @@
 
 <h4 align="center"><a href="README.md">简体中文</a> | <strong>English</strong></h4>
 
-<div align="center">
-
-[![License](https://img.shields.io/github/license/xiaoxueblog/zhishi)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/xiaoxueblog/zhishi)](https://gitee.com/xiaoxueblog/zhishi/releases)
-[![Stars](https://img.shields.io/github/stars/xiaoxueblog/zhishi)](https://gitee.com/xiaoxueblog/zhishi/stargazers)
-[![Forks](https://img.shields.io/github/forks/xiaoxueblog/zhishi)](https://gitee.com/xiaoxueblog/zhishi/forks)
-
-**Your time deserves to be taken seriously.**
-
-A modern calendar and event management desktop app built with .NET 8 + Avalonia 12, deeply optimized for macOS.
-
-</div>
-
-<picture>
- <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dark.png">
- <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/light.png">
- <img alt="screenshot" src="docs/screenshots/dark.png">
-</picture>
 
 ## Features
 
@@ -130,7 +112,7 @@ The DMG installer will be output to the `publish/` directory.
 
 ## Project Structure
 
-```
+```sh
 Zhishi/
 ├── src/
 │   ├── Zhishi/              # UI layer — Avalonia 12 desktop app entry point
@@ -151,17 +133,6 @@ Zhishi/
 ├── build.sh                  # macOS packaging script (.app + .dmg)
 └── run.sh                    # Dev run shortcut script
 ```
-
-## Tech Stack
-
-| Component | Technology |
-|-----------|------------|
-| Framework | [.NET 8](https://dotnet.microsoft.com) |
-| UI Framework | [Avalonia 12](https://avaloniaui.net) |
-| MVVM | [CommunityToolkit.Mvvm 8.4](https://github.com/CommunityToolkit/dotnet) |
-| Database | SQLite via [EF Core 8](https://learn.microsoft.com/ef/core/) |
-| DI Container | Microsoft.Extensions.Hosting |
-| Platform Integration | Objective-C interop (macOS) |
 
 ## Data Storage
 

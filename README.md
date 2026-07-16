@@ -138,17 +138,6 @@ Zhishi/
 └── run.sh                    # 开发运行快捷脚本
 ```
 
-## 技术栈
-
-| 组件 | 技术 |
-|------|------|
-| 框架 | [.NET 8](https://dotnet.microsoft.com) |
-| UI 框架 | [Avalonia 12](https://avaloniaui.net) |
-| MVVM | [CommunityToolkit.Mvvm 8.4](https://github.com/CommunityToolkit/dotnet) |
-| 数据库 | SQLite via [EF Core 8](https://learn.microsoft.com/ef/core/) |
-| DI 容器 | Microsoft.Extensions.Hosting |
-| 平台集成 | Objective-C interop (macOS) |
-
 ## 数据存储
 
 所有数据保存在本地 `~/Library/Application Support/Zhishi/` 目录：
