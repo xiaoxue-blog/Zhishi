@@ -1,0 +1,77 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="Zhishi.Views.AboutWindow"
+        Title="关于知时"
+        Width="380" Height="440"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen">
+
+    <Border CornerRadius="14" Padding="32,20"
+            Background="{DynamicResource GlassCardBrush}">
+        <StackPanel Spacing="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+            <!-- Logo -->
+            <Border CornerRadius="20" Width="88" Height="88"
+                    HorizontalAlignment="Center"
+                    BoxShadow="0 4 16 #18000000"
+                    ClipToBounds="True">
+                <Image Source="/Assets/ZhishiLogo.png"
+                       Width="88" Height="88"
+                       Stretch="UniformToFill"/>
+            </Border>
+
+            <!-- App name -->
+            <TextBlock x:Name="AppNameText"
+                       FontSize="28" FontWeight="Heavy"
+                       HorizontalAlignment="Center"
+                       Margin="0,14,0,0"
+                       Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+            <TextBlock x:Name="AppNameEnText"
+                       FontSize="10" FontWeight="Medium"
+                       Opacity="0.35" LetterSpacing="3"
+                       HorizontalAlignment="Center"
+                       Margin="0,2,0,0"/>
+
+            <!-- Tagline -->
+            <Border CornerRadius="8" Padding="14,8"
+                    Margin="0,18,0,0"
+                    Background="{DynamicResource PrimaryLightBrush}"
+                    HorizontalAlignment="Center">
+                <TextBlock x:Name="TaglineText"
+                           FontSize="12" FontStyle="Italic"
+                           Foreground="{DynamicResource PrimaryBrush}"/>
+            </Border>
+
+            <!-- Info grid -->
+            <Grid Margin="0,24,0,0" ColumnDefinitions="Auto,16,*" RowDefinitions="Auto,Auto"
+                  HorizontalAlignment="Center">
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="版本"
+                           FontSize="12" Opacity="0.45" VerticalAlignment="Center"/>
+                <TextBlock Grid.Row="0" Grid.Column="2" x:Name="VersionText"
+                           FontSize="12" FontWeight="Medium" VerticalAlignment="Center"/>
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="平台"
+                           FontSize="12" Opacity="0.45" VerticalAlignment="Center" Margin="0,8,0,0"/>
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="macOS (Apple Silicon)"
+                           FontSize="12" FontWeight="Medium" VerticalAlignment="Center" Margin="0,8,0,0"/>
+            </Grid>
+
+            <!-- Divider -->
+            <Separator Margin="0,20,0,14"
+                       Background="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                       Opacity="0.15"/>
+
+            <!-- Footer -->
+            <TextBlock x:Name="DescriptionText"
+                       FontSize="11" Opacity="0.4"
+                       HorizontalAlignment="Center"/>
+            <TextBlock x:Name="CopyrightText"
+                       FontSize="10" Opacity="0.3"
+                       HorizontalAlignment="Center" Margin="0,4,0,0"/>
+        </StackPanel>
+    </Border>
+</Window>

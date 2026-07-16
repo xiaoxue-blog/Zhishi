@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Zhishi.Views.Controls.ScrollPicker"
+             x:Name="Root">
+
+    <Grid>
+        <!-- 固定高亮条（iOS 风格）—— 始终在中间，不跟随滚动 -->
+        <Border Background="{StaticResource PrimaryLightBrush}"
+                Height="34" CornerRadius="6"
+                VerticalAlignment="Center" HorizontalAlignment="Stretch"
+                IsHitTestVisible="False"/>
+
+        <ScrollViewer x:Name="Scroller"
+                      VerticalScrollBarVisibility="Hidden"
+                      HorizontalScrollBarVisibility="Disabled"
+                      IsScrollInertiaEnabled="False">
+            <ItemsControl x:Name="ItemsHost">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+
+</UserControl>

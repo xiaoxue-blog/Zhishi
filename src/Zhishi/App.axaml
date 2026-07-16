@@ -1,0 +1,181 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Zhishi"
+             xmlns:conv="using:Zhishi.Converters"
+             xmlns:input="using:Avalonia.Input"
+             x:Class="Zhishi.App"
+             Name="知时"
+             RequestedThemeVariant="Default">
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="/Icons.axaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Converters -->
+            <conv:BoolToOpacityConverter x:Key="BoolToOpacity"/>
+            <conv:BoolToFontWeightConverter x:Key="BoolToFontWeight"/>
+            <conv:ColorToBrushConverter x:Key="ColorToBrush"/>
+            <conv:ColorToGradientConverter x:Key="ColorToGradient"/>
+            <conv:TodayBackgroundConverter x:Key="TodayBackground"/>
+            <conv:TodayForegroundConverter x:Key="TodayForeground"/>
+            <conv:StringIsNotEmptyConverter x:Key="StringIsNotEmpty"/>
+            <conv:CanDeleteCategoryConverter x:Key="CanDeleteCategoryConverter"/>
+            <conv:CountToBoolConverter x:Key="CountToBool"/>
+            <conv:InvertBoolConverter x:Key="InvertBool"/>
+            <conv:BoolToSegmentBgConverter x:Key="BoolToModeBg"/>
+            <conv:BoolToSegmentFgConverter x:Key="BoolToModeFg"/>
+            <conv:BoolToInvertedSegmentBgConverter x:Key="BoolToInvertedModeBg"/>
+            <conv:BoolToInvertedSegmentFgConverter x:Key="BoolToInvertedModeFg"/>
+            <conv:BoolToSelectedBgConverter x:Key="BoolToSelectedBg"/>
+            <conv:BoolToSelectedFgConverter x:Key="BoolToSelectedFg"/>
+            <conv:EventStyleIsDotConverter x:Key="EventStyleIsDot"/>
+            <conv:EventStyleIsBlockConverter x:Key="EventStyleIsBlock"/>
+            <conv:DoubleToStarGridLengthConverter x:Key="DoubleToStar"/>
+            <conv:TopToTranslateConverter x:Key="TopToTranslate"/>
+            <conv:FilterAllSelectedConverter x:Key="FilterAllSelected"/>
+            <conv:FilterMatchConverter x:Key="FilterMatch"/>
+            <conv:FilterChipBgConverter x:Key="FilterChipBg"/>
+            <conv:FilterChipFgConverter x:Key="FilterChipFg"/>
+            <conv:FilterAllChipBgConverter x:Key="FilterAllChipBg"/>
+            <conv:FilterAllChipFgConverter x:Key="FilterAllChipFg"/>
+            <conv:BoolToDaysFontSizeConverter x:Key="BoolToDaysFontSize"/>
+            <conv:HolidayLabelBgConverter x:Key="HolidayLabelBg"/>
+            <conv:HolidayLabelFgConverter x:Key="HolidayLabelFg"/>
+
+            <!-- macOS 26 Tahoe Design Tokens -->
+
+            <!-- Spacing -->
+            <x:Double x:Key="ContentPadding">24</x:Double>
+            <x:Double x:Key="SidebarWidth">220</x:Double>
+
+            <!-- Border Radius -->
+            <CornerRadius x:Key="WindowRadius">14</CornerRadius>
+            <CornerRadius x:Key="CardRadius">12</CornerRadius>
+            <CornerRadius x:Key="PillRadius">20</CornerRadius>
+            <CornerRadius x:Key="ButtonRadius">8</CornerRadius>
+            <CornerRadius x:Key="InputRadius">8</CornerRadius>
+
+            <!-- Semantic Colors -->
+            <SolidColorBrush x:Key="PrimaryBrush">#007AFF</SolidColorBrush>
+            <SolidColorBrush x:Key="PrimaryHoverBrush">#0070E8</SolidColorBrush>
+            <SolidColorBrush x:Key="PrimaryPressedBrush">#0060D0</SolidColorBrush>
+            <SolidColorBrush x:Key="PrimaryLightBrush">#18007AFF</SolidColorBrush>
+            <SolidColorBrush x:Key="PrimaryMediumBrush">#20007AFF</SolidColorBrush>
+            <SolidColorBrush x:Key="DangerBrush">#FF3B30</SolidColorBrush>
+            <SolidColorBrush x:Key="SuccessBrush">#34C759</SolidColorBrush>
+            <SolidColorBrush x:Key="WarningBrush">#FF9500</SolidColorBrush>
+
+            <!-- Theme-aware solid backgrounds -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="PopupBackgroundBrush">#FFFFFF</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupTextBrush">#1C1C1E</SolidColorBrush>
+                    <SolidColorBrush x:Key="ContentBackgroundBrush">#F2F2F7</SolidColorBrush>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="PopupBackgroundBrush">#2C2C2E</SolidColorBrush>
+                    <SolidColorBrush x:Key="PopupTextBrush">#F5F5F7</SolidColorBrush>
+                    <SolidColorBrush x:Key="ContentBackgroundBrush">#1C1C1E</SolidColorBrush>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <!-- Glass Effect - iOS 26 Liquid Glass -->
+            <SolidColorBrush x:Key="GlassBrush">#30787880</SolidColorBrush>
+            <SolidColorBrush x:Key="GlassBackgroundBrush">#E8FFFFFF</SolidColorBrush>
+            <SolidColorBrush x:Key="GlassCardBrush">#D9FFFFFF</SolidColorBrush>
+            <SolidColorBrush x:Key="GlassSidebarBrush">#E0FFFFFF</SolidColorBrush>
+            <SolidColorBrush x:Key="DividerBrush">#20000000</SolidColorBrush>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+
+        <!-- Force transparent backgrounds on Fluent controls so parent black shows through -->
+        <Style Selector="UserControl">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="ScrollViewer">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="ListBox">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        <Style Selector="ItemsControl">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+
+        <!-- Global button style -->
+        <Style Selector="Button">
+            <Setter Property="CornerRadius" Value="{StaticResource ButtonRadius}"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.15"/>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15"/>
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <!-- Primary accent button -->
+        <Style Selector="Button.accent">
+            <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+        <Style Selector="Button.accent:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource PrimaryHoverBrush}"/>
+        </Style>
+        <Style Selector="Button.accent:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource PrimaryPressedBrush}"/>
+        </Style>
+
+        <!-- Flat/transparent button -->
+        <Style Selector="Button.flat">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+        <Style Selector="Button.flat:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+        </Style>
+        <Style Selector="Button.flat:pressed /template/ ContentPresenter">
+            <Setter Property="Background" Value="{StaticResource PrimaryMediumBrush}"/>
+        </Style>
+
+        <!-- TextBox rounded with IME -->
+        <Style Selector="TextBox">
+            <Setter Property="CornerRadius" Value="{StaticResource InputRadius}"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="input:InputMethod.IsInputMethodEnabled" Value="True"/>
+        </Style>
+
+        <!-- ComboBox rounded -->
+        <Style Selector="ComboBox">
+            <Setter Property="CornerRadius" Value="{StaticResource InputRadius}"/>
+            <Setter Property="Padding" Value="10,8"/>
+        </Style>
+
+        <!-- CheckBox font -->
+        <Style Selector="CheckBox">
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+
+        <!-- ListBox item hover states (theme-aware) -->
+        <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource ListHoverBrush}"/>
+        </Style>
+        <Style Selector="ListBoxItem:pointerover TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource ListHoverTextBrush}"/>
+        </Style>
+        <Style Selector="ListBoxItem:pointerover PathIcon">
+            <Setter Property="Foreground" Value="{DynamicResource ListHoverTextBrush}"/>
+        </Style>
+    </Application.Styles>
+</Application>

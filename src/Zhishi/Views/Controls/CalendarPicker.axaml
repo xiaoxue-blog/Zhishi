@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Zhishi.Views.Controls.CalendarPicker"
+             x:Name="Root">
+    <StackPanel>
+        <Button x:Name="DateButton" Click="OnDateButtonClick"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                Height="36" Padding="10,8">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <PathIcon Width="14" Height="14" Data="{StaticResource IconCalendar}"
+                          Opacity="0.4" VerticalAlignment="Center"/>
+                <TextBlock x:Name="DateText" Text="选择日期" Opacity="0.5" FontSize="13" FontWeight="Normal"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </Button>
+
+        <!-- Inline calendar (no Popup - scrolls with form naturally) -->
+        <Border x:Name="CalendarPanel" IsVisible="False"
+                HorizontalAlignment="Stretch"
+                Margin="0,8,0,4" Padding="8" CornerRadius="10"
+                Background="{DynamicResource PopupBackgroundBrush}"
+                BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
+                BorderThickness="1">
+            <StackPanel Spacing="4">
+
+                <!-- Month/Year header + nav -->
+                <DockPanel Margin="0,2">
+                    <Button x:Name="PrevBtn" Classes="flat" Padding="6" CornerRadius="6"
+                            DockPanel.Dock="Left" Click="OnPrevMonthClick" Cursor="Hand">
+                        <PathIcon Width="14" Height="14" Data="{StaticResource IconChevronLeft}"/>
+                    </Button>
+                    <Button x:Name="NextBtn" Classes="flat" Padding="6" CornerRadius="6"
+                            DockPanel.Dock="Right" Click="OnNextMonthClick" Cursor="Hand">
+                        <PathIcon Width="14" Height="14" Data="{StaticResource IconChevronRight}"/>
+                    </Button>
+                    <TextBlock x:Name="HeaderText" FontSize="14" FontWeight="SemiBold"
+                               Foreground="{DynamicResource PopupTextBrush}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </DockPanel>
+
+                <!-- Day-of-week labels -->
+                <Grid ColumnDefinitions="*,*,*,*,*,*,*" Margin="0,2">
+                    <TextBlock Grid.Column="0" Text="一" HorizontalAlignment="Center" FontSize="11" Foreground="{DynamicResource PopupTextBrush}" Opacity="0.45"/>
+                    <TextBlock Grid.Column="1" Text="二" HorizontalAlignment="Center" FontSize="11" Foreground="{DynamicResource PopupTextBrush}" Opacity="0.45"/>
+                    <TextBlock Grid.Column="2" Text="三" HorizontalAlignment="Center" FontSize="11" Foreground="{DynamicResource PopupTextBrush}" Opacity="0.45"/>
+                    <TextBlock Grid.Column="3" Text="四" HorizontalAlignment="Center" FontSize="11" Foreground="{DynamicResource PopupTextBrush}" Opacity="0.45"/>
+                    <TextBlock Grid.Column="4" Text="五" HorizontalAlignment="Center" FontSize="11" Foreground="{DynamicResource PopupTextBrush}" Opacity="0.45"/>
+                    <TextBlock Grid.Column="5" Text="六" HorizontalAlignment="Center" FontSize="11" Foreground="{DynamicResource PopupTextBrush}" Opacity="0.45"/>
+                    <TextBlock Grid.Column="6" Text="日" HorizontalAlignment="Center" FontSize="11" Foreground="{DynamicResource PopupTextBrush}" Opacity="0.45"/>
+                </Grid>
+
+                <!-- Day cells grid (populated in code-behind) -->
+                <Grid x:Name="DaysGrid" ShowGridLines="False"/>
+
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

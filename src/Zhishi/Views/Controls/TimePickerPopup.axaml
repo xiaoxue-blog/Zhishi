@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ctrl="using:Zhishi.Views.Controls"
+             x:Class="Zhishi.Views.Controls.TimePickerPopup"
+             x:Name="Root">
+    <StackPanel>
+        <Button x:Name="TimeButton" Click="OnTimeButtonClick"
+                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                Height="36" Padding="10,8">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <PathIcon Width="14" Height="14" Data="{StaticResource IconClock}"
+                          Opacity="0.4" VerticalAlignment="Center"/>
+                <TextBlock x:Name="TimeText" Text="选择时间" Opacity="0.5" FontSize="13" FontWeight="Normal"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </Button>
+
+        <!-- Inline time picker (no Popup) -->
+        <Border x:Name="TimePanel" IsVisible="False"
+                HorizontalAlignment="Stretch"
+                Margin="0,8,0,4" Padding="12,12,4,12" CornerRadius="10"
+                Background="{DynamicResource PopupBackgroundBrush}"
+                BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
+                BorderThickness="1">
+            <DockPanel>
+                <!-- Confirm button docks right -->
+                <Button Content="确定" Click="OnConfirmClick"
+                        DockPanel.Dock="Right"
+                        Padding="10,4" FontSize="12"
+                        CornerRadius="6"
+                        Background="Transparent"
+                        Foreground="{StaticResource PrimaryBrush}"
+                        BorderBrush="{StaticResource PrimaryBrush}"
+                        BorderThickness="1"
+                        VerticalAlignment="Center" Margin="12,0,0,0"/>
+
+                <!-- ScrollPickers centered -->
+                <StackPanel Orientation="Horizontal" Spacing="4"
+                            HorizontalAlignment="Center">
+                    <ctrl:ScrollPicker x:Name="HourPicker"
+                                       Width="52" Height="102"/>
+                    <TextBlock Text=":" VerticalAlignment="Center" FontSize="18" FontWeight="Bold"
+                               Opacity="0.25" Margin="2,0"
+                               Foreground="{DynamicResource PopupTextBrush}"/>
+                    <ctrl:ScrollPicker x:Name="MinutePicker"
+                                       Width="52" Height="102"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

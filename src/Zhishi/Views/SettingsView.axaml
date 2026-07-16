@@ -1,0 +1,171 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Zhishi.ViewModels"
+             xmlns:ctrl="using:Zhishi.Views.Controls"
+             xmlns:conv="using:Zhishi.Converters"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="600"
+             x:Class="Zhishi.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel"
+             Background="Transparent">
+
+    <ScrollViewer>
+        <StackPanel Margin="32,28" Spacing="28" MaxWidth="480" HorizontalAlignment="Left">
+            <TextBlock Text="设置" FontSize="26" FontWeight="Bold"/>
+
+            <!-- 外观 -->
+            <StackPanel Spacing="12">
+                <TextBlock Text="外观" FontSize="13" FontWeight="SemiBold" Opacity="0.5"/>
+                <Border CornerRadius="12" Padding="20,16" Background="{DynamicResource GlassCardBrush}"
+                        BoxShadow="0 1 4 #10000000">
+                    <StackPanel Spacing="16">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="主题" FontWeight="Medium" FontSize="14"/>
+                            <ComboBox SelectedIndex="{Binding SelectedThemeIndex}" MinWidth="200">
+                                <ComboBoxItem Content="跟随系统"/>
+                                <ComboBoxItem Content="浅色"/>
+                                <ComboBoxItem Content="深色"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <Separator Margin="0,0" Background="{DynamicResource SystemControlForegroundBaseMediumLowBrush}" Opacity="0.15"/>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="事件显示样式" FontWeight="Medium" FontSize="14"/>
+                            <ComboBox SelectedIndex="{Binding EventDisplayStyleIndex}" MinWidth="200">
+                                <ComboBoxItem Content="圆点 + 标题"/>
+                                <ComboBoxItem Content="色块填充"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <Separator Margin="0,0" Background="{DynamicResource SystemControlForegroundBaseMediumLowBrush}" Opacity="0.15"/>
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="应用图标" FontWeight="Medium" FontSize="14"/>
+                            <StackPanel x:Name="IconRowPanel" Orientation="Horizontal" Spacing="16"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 日历 -->
+            <StackPanel Spacing="12">
+                <TextBlock Text="日历" FontSize="13" FontWeight="SemiBold" Opacity="0.5"/>
+                <Border CornerRadius="12" Padding="20,16" Background="{DynamicResource GlassCardBrush}"
+                        BoxShadow="0 1 4 #10000000">
+                    <StackPanel Spacing="16">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="每周首日" FontWeight="Medium" FontSize="14"/>
+                            <ComboBox SelectedIndex="{Binding WeekStartDayIndex}" MinWidth="200">
+                                <ComboBoxItem Content="周一"/>
+                                <ComboBoxItem Content="周日"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <Separator Margin="0,0" Background="{DynamicResource SystemControlForegroundBaseMediumLowBrush}" Opacity="0.15"/>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="农历" FontWeight="Medium" FontSize="14"/>
+                            <CheckBox Content="显示农历" IsChecked="{Binding ShowLunarCalendar}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 通知与提醒 -->
+            <StackPanel Spacing="12">
+                <TextBlock Text="通知与提醒" FontSize="13" FontWeight="SemiBold" Opacity="0.5"/>
+                <Border CornerRadius="12" Padding="20,16" Background="{DynamicResource GlassCardBrush}"
+                        BoxShadow="0 1 4 #10000000">
+                    <StackPanel Spacing="16">
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="桌面通知" FontWeight="Medium" FontSize="14"/>
+                            <CheckBox Content="启用桌面通知" IsChecked="{Binding EnableNotifications}"/>
+                        </StackPanel>
+                        <Separator Margin="0,0" Background="{DynamicResource SystemControlForegroundBaseMediumLowBrush}" Opacity="0.15"/>
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="默认提醒" FontWeight="Medium" FontSize="14"/>
+                            <ComboBox SelectedIndex="{Binding DefaultReminderIndex}" MinWidth="200">
+                                <ComboBoxItem Content="不提醒"/>
+                                <ComboBoxItem Content="5 分钟前"/>
+                                <ComboBoxItem Content="10 分钟前"/>
+                                <ComboBoxItem Content="15 分钟前"/>
+                                <ComboBoxItem Content="30 分钟前"/>
+                                <ComboBoxItem Content="1 小时前"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 分类管理 -->
+            <StackPanel Spacing="12">
+                <TextBlock Text="分类管理" FontSize="13" FontWeight="SemiBold" Opacity="0.5"/>
+                <Border CornerRadius="12" Padding="20,16" Background="{DynamicResource GlassCardBrush}"
+                        BoxShadow="0 1 4 #10000000">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="倒计时与纪念日共用分类，默认分类不可删除，最多可添加 7 个自定义分类"
+                                   FontSize="11" Opacity="0.35"/>
+                        <WrapPanel x:Name="CategoryChipsPanel"/>
+                        <StackPanel Spacing="8">
+                            <WrapPanel x:Name="ColorPickerPanel"/>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBox x:Name="NewCategoryInput" PlaceholderText="新分类名称（最多7字）"
+                                         FontSize="12" Padding="10,6" Width="180" MaxLength="7"/>
+                                <Button x:Name="AddCategoryBtn" Content="添加" Padding="12,6"
+                                        CornerRadius="8" FontSize="12" Classes="accent"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 自定义节假日 -->
+            <StackPanel Spacing="12">
+                <TextBlock Text="自定义节假日" FontSize="13" FontWeight="SemiBold" Opacity="0.5"/>
+                <Border CornerRadius="12" Padding="20,16" Background="{DynamicResource GlassCardBrush}"
+                        BoxShadow="0 1 4 #10000000">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="自定义节日将显示在日历月视图中，最多可添加 20 个"
+                                   FontSize="11" Opacity="0.35"/>
+                        <WrapPanel x:Name="HolidayChipsPanel"/>
+                        <StackPanel Spacing="8">
+                            <WrapPanel x:Name="HolidayColorPickerPanel"/>
+                            <ctrl:CalendarPicker SelectedDate="{Binding NewHolidayDate}"
+                                                 HorizontalAlignment="Left"/>
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBox x:Name="NewHolidayInput" PlaceholderText="节日名称"
+                                         FontSize="12" Padding="10,6" Width="120" MaxLength="10"/>
+                                <Button x:Name="AddHolidayBtn" Content="添加" Padding="12,6"
+                                        CornerRadius="8" FontSize="12" Classes="accent"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 关于 -->
+            <StackPanel Spacing="12">
+                <TextBlock Text="关于" FontSize="13" FontWeight="SemiBold" Opacity="0.5"/>
+                <Border CornerRadius="12" Padding="20,16" Background="{DynamicResource GlassCardBrush}"
+                        BoxShadow="0 1 4 #10000000">
+                    <StackPanel Spacing="8">
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="知时 Zhishi" FontWeight="Medium" FontSize="14"/>
+                            <TextBlock Text="你的时间，值得被认真对待。" Opacity="0.45" FontSize="12"/>
+                        </StackPanel>
+                        <Button Content="关于知时"
+                                Command="{Binding ShowAboutCommand}"
+                                HorizontalAlignment="Left"
+                                Padding="14,6"
+                                CornerRadius="8"
+                                FontSize="12"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- 重置 -->
+            <Button Content="重置所有设置"
+                    Command="{Binding ResetAllSettingsCommand}"
+                    HorizontalAlignment="Left"
+                    Padding="16,10"
+                    CornerRadius="8"
+                    Opacity="0.7"/>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

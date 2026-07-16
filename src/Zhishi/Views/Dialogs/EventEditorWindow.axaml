@@ -1,0 +1,245 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Zhishi.ViewModels"
+        xmlns:ctrl="using:Zhishi.Views.Controls"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="560"
+        x:Class="Zhishi.Views.Dialogs.EventEditorWindow"
+        x:DataType="vm:EventEditorViewModel"
+        Title="{Binding WindowTitle}"
+        Width="560" Height="560"
+        MinWidth="500" MinHeight="500"
+        WindowStartupLocation="CenterOwner"
+        CanResize="True"
+        ShowInTaskbar="False"
+        SystemDecorations="Full"
+        Background="{DynamicResource ContentBackgroundBrush}">
+
+    <Grid RowDefinitions="*,Auto" Margin="20">
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel Spacing="12">
+
+                <!-- ═══ 标题 ═══ -->
+                <Border CornerRadius="{StaticResource CardRadius}" Padding="20,18"
+                        Background="{DynamicResource GlassCardBrush}"
+                        BoxShadow="0 2 8 #12000000">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="事件标题" FontSize="11" Opacity="0.45" FontWeight="Medium"/>
+                        <TextBox Text="{Binding Title}" PlaceholderText="输入标题..."
+                                 FontSize="22" FontWeight="SemiBold"
+                                 BorderThickness="0" Background="Transparent" Padding="0"
+                                 CaretBrush="{StaticResource PrimaryBrush}">
+                            <TextBox.Styles>
+                                <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+                                    <Setter Property="BorderBrush" Value="Transparent"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                </Style>
+                            </TextBox.Styles>
+                        </TextBox>
+                    </StackPanel>
+                </Border>
+
+                <!-- ═══ 日期和时间 ═══ -->
+                <Border CornerRadius="{StaticResource CardRadius}" Padding="16"
+                        Background="{DynamicResource GlassCardBrush}"
+                        BoxShadow="0 1 4 #10000000">
+                    <StackPanel Spacing="12">
+
+                        <!-- Section header -->
+                        <DockPanel>
+                            <PathIcon DockPanel.Dock="Left" Width="18" Height="18"
+                                      Data="{StaticResource IconCalendar}" Margin="0,0,8,0"
+                                      Foreground="{StaticResource PrimaryBrush}"/>
+                            <TextBlock Text="日期和时间" FontSize="13" FontWeight="SemiBold"
+                                       VerticalAlignment="Center"/>
+                            <ToggleSwitch IsChecked="{Binding IsAllDay}" OnContent="" OffContent=""
+                                          MinWidth="40" HorizontalAlignment="Right">
+                                <ToggleSwitch.OnContent>
+                                    <TextBlock Text="全天" FontSize="11" VerticalAlignment="Center"/>
+                                </ToggleSwitch.OnContent>
+                            </ToggleSwitch>
+                        </DockPanel>
+
+                        <Border Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}"/>
+
+                        <!-- Start -->
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="开始" FontSize="11" Opacity="0.5" FontWeight="Medium"/>
+                            <Grid ColumnDefinitions="*,10,*">
+                                <ctrl:CalendarPicker SelectedDate="{Binding StartDate}"/>
+                                <ctrl:TimePickerPopup Grid.Column="2" SelectedTime="{Binding StartTime}"
+                                                      IsVisible="{Binding !IsAllDay}"/>
+                            </Grid>
+                        </StackPanel>
+
+                        <!-- End -->
+                        <StackPanel Spacing="4">
+                            <TextBlock Text="结束" FontSize="11" Opacity="0.5" FontWeight="Medium"/>
+                            <Grid ColumnDefinitions="*,10,*">
+                                <ctrl:CalendarPicker SelectedDate="{Binding EndDate}"/>
+                                <ctrl:TimePickerPopup Grid.Column="2" SelectedTime="{Binding EndTime}"
+                                                      IsVisible="{Binding !IsAllDay}"/>
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ═══ 详细信息 ═══ -->
+                <Border CornerRadius="{StaticResource CardRadius}" Padding="16"
+                        Background="{DynamicResource GlassCardBrush}"
+                        BoxShadow="0 1 4 #10000000">
+                    <StackPanel Spacing="10">
+
+                        <!-- Category -->
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="分类" FontSize="12" Opacity="0.6" FontWeight="Medium"/>
+                            <WrapPanel x:Name="CategoryChipsPanel"/>
+                        </StackPanel>
+
+                        <!-- Custom color -->
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="自定义颜色（可选）" FontSize="12" Opacity="0.6" FontWeight="Medium"/>
+                            <WrapPanel x:Name="ColorPickerPanel"/>
+                        </StackPanel>
+
+                        <Border Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}"/>
+
+                        <!-- Location -->
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="地点" FontSize="12" Opacity="0.6" FontWeight="Medium"/>
+                            <TextBox Text="{Binding Location}" PlaceholderText="添加地点" Padding="8,6" FontSize="13"/>
+                        </StackPanel>
+
+                        <!-- Description -->
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="备注" FontSize="12" Opacity="0.6" FontWeight="Medium"/>
+                            <TextBox Text="{Binding Description}" PlaceholderText="添加备注..."
+                                     AcceptsReturn="True" TextWrapping="Wrap"
+                                     MinHeight="56" Padding="8,6" FontSize="13"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ═══ 标签与设置 ═══ -->
+                <Border CornerRadius="{StaticResource CardRadius}" Padding="16"
+                        Background="{DynamicResource GlassCardBrush}"
+                        BoxShadow="0 1 4 #10000000">
+                    <StackPanel Spacing="10">
+
+                        <!-- Tags -->
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="标签" FontSize="12" Opacity="0.6" FontWeight="Medium"/>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBox Text="{Binding TagInput}" PlaceholderText="输入标签"
+                                         Padding="8,6" FontSize="13"/>
+                                <Button Grid.Column="1" Classes="accent" Padding="8" CornerRadius="8"
+                                        Command="{Binding AddTagCommand}" Margin="6,0,0,0">
+                                    <PathIcon Width="14" Height="14" Data="{StaticResource IconPlus}" Foreground="White"/>
+                                </Button>
+                            </Grid>
+                            <ItemsControl ItemsSource="{Binding SelectedTags}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{StaticResource PrimaryLightBrush}" CornerRadius="10"
+                                                Padding="8,3,4,3" Margin="0,0,6,4">
+                                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                                <TextBlock Text="{Binding}" FontSize="12" FontWeight="Medium"
+                                                           Foreground="{StaticResource PrimaryBrush}"
+                                                           VerticalAlignment="Center"/>
+                                                <Button Classes="flat" Padding="2" CornerRadius="6"
+                                                        Width="18" Height="18" Cursor="Hand"
+                                                        Command="{Binding $parent[ItemsControl].((vm:EventEditorViewModel)DataContext).RemoveTagCommand}"
+                                                        CommandParameter="{Binding}">
+                                                    <PathIcon Width="10" Height="10" Data="{StaticResource IconClose}"
+                                                              Foreground="{StaticResource PrimaryBrush}"/>
+                                                </Button>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+
+                        <Border Height="1" Background="{DynamicResource DividerStrokeColorDefaultBrush}"/>
+
+                        <!-- Recurrence + Reminder -->
+                        <Grid ColumnDefinitions="*,16,*">
+                            <!-- Recurrence -->
+                            <StackPanel Grid.Column="0" Spacing="6">
+                                <TextBlock Text="重复" FontSize="12" Opacity="0.6" FontWeight="Medium"/>
+                                <ComboBox SelectedIndex="{Binding RecurrenceType}"
+                                          HorizontalAlignment="Stretch" FontSize="13">
+                                    <ComboBoxItem Content="不重复"/>
+                                    <ComboBoxItem Content="每天"/>
+                                    <ComboBoxItem Content="每周"/>
+                                    <ComboBoxItem Content="每月"/>
+                                    <ComboBoxItem Content="每年"/>
+                                </ComboBox>
+
+                                <StackPanel IsVisible="{Binding HasRecurrence}" Spacing="6">
+                                    <!-- Interval -->
+                                    <Grid ColumnDefinitions="Auto,*,Auto">
+                                        <TextBlock Text="每" VerticalAlignment="Center" FontSize="13"/>
+                                        <NumericUpDown Grid.Column="1" Value="{Binding RecurrenceInterval}"
+                                                       Minimum="1" Maximum="99" FontSize="13" Margin="6,0"
+                                                       HorizontalAlignment="Stretch"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding IntervalUnit}"
+                                                   VerticalAlignment="Center" FontSize="13"/>
+                                    </Grid>
+
+                                    <!-- End date -->
+                                    <DockPanel>
+                                        <TextBlock Text="结束日期" FontSize="12" VerticalAlignment="Center"/>
+                                        <ToggleSwitch IsChecked="{Binding HasRecurrenceEnd}"
+                                                      OnContent="" OffContent="" MinWidth="40"/>
+                                    </DockPanel>
+                                    <ctrl:CalendarPicker SelectedDate="{Binding RecurrenceEndDate}"
+                                                IsVisible="{Binding HasRecurrenceEnd}"
+                                                HorizontalAlignment="Stretch"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <!-- Reminder -->
+                            <StackPanel Grid.Column="2" Spacing="6">
+                                <TextBlock Text="提醒" FontSize="12" Opacity="0.6" FontWeight="Medium"/>
+                                <ComboBox SelectedIndex="{Binding ReminderIndex}"
+                                          HorizontalAlignment="Stretch" FontSize="13">
+                                    <ComboBoxItem Content="不提醒"/><ComboBoxItem Content="5 分钟前"/>
+                                    <ComboBoxItem Content="10 分钟前"/><ComboBoxItem Content="15 分钟前"/>
+                                    <ComboBoxItem Content="30 分钟前"/><ComboBoxItem Content="1 小时前"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ═══ 底部按钮 ═══ -->
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto,Auto" Margin="0,12,0,0">
+            <Button Grid.Column="0" Command="{Binding DeleteCommand}" IsVisible="{Binding IsEditing}"
+                    Padding="16,10" CornerRadius="10"
+                    Background="#15FF3B30" Foreground="{StaticResource DangerBrush}"
+                    BorderThickness="0" HorizontalAlignment="Left" FontWeight="Medium" FontSize="13">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                    <PathIcon Width="14" Height="14" Data="{StaticResource IconDelete}"
+                              Foreground="{StaticResource DangerBrush}"/>
+                    <TextBlock Text="删除" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+            <Button Grid.Column="2" Content="取消" Command="{Binding CancelCommand}"
+                    Padding="20,10" CornerRadius="10"
+                    Background="Transparent" BorderThickness="1"
+                    BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" FontSize="13" Classes="flat"/>
+            <Button Grid.Column="3" Content="保存" Command="{Binding SaveCommand}"
+                    Padding="24,10" CornerRadius="10" Margin="8,0,0,0"
+                    FontWeight="SemiBold" FontSize="13" Classes="accent"/>
+        </Grid>
+    </Grid>
+</Window>

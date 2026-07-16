@@ -1,0 +1,163 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Zhishi.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1100" d:DesignHeight="700"
+        x:Class="Zhishi.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="知时"
+        Width="1100" Height="720"
+        MinWidth="860" MinHeight="540"
+        Background="{DynamicResource AppBackgroundBrush}"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="True">
+
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Cmd+Q" Command="{Binding ConfirmQuitCommand}"/>
+        <KeyBinding Gesture="Cmd+W" Command="{Binding CloseWindowCommand}"/>
+        <KeyBinding Gesture="Cmd+N" Command="{Binding NewEventCommand}"/>
+        <KeyBinding Gesture="Cmd+T" Command="{Binding GoToTodayCommand}"/>
+        <KeyBinding Gesture="Cmd+Left" Command="{Binding PreviousPeriodCommand}"/>
+        <KeyBinding Gesture="Cmd+Right" Command="{Binding NextPeriodCommand}"/>
+        <KeyBinding Gesture="Cmd+D1" Command="{Binding SwitchToMonthCommand}"/>
+        <KeyBinding Gesture="Cmd+D2" Command="{Binding SwitchToWeekCommand}"/>
+        <KeyBinding Gesture="Cmd+D3" Command="{Binding SwitchToDayCommand}"/>
+    </Window.KeyBindings>
+
+    <Grid>
+        <!-- Background layer -->
+        <Border Background="{DynamicResource AppBackgroundBrush}"/>
+
+        <!-- Title bar drag region -->
+        <Border x:Name="DragRegion" Height="38" VerticalAlignment="Top"
+                Background="Transparent" ZIndex="100"/>
+
+        <!-- Main layout with floating sidebar -->
+        <Grid ColumnDefinitions="Auto,*">
+            <!-- Floating Sidebar -->
+            <Grid Grid.Column="0" Width="200" Margin="8,8,0,8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- App Brand -->
+                <StackPanel Grid.Row="0" Margin="16,24,0,16">
+                    <TextBlock Text="知时" FontSize="26" FontWeight="Heavy"
+                               HorizontalAlignment="Left"
+                               Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                    <TextBlock Text="Zhishi" FontSize="11" Opacity="0.45"
+                               HorizontalAlignment="Left" Margin="0,-1,0,0"
+                               LetterSpacing="2"/>
+                    <TextBlock Text="你的时间，值得被认真对待。" FontSize="11" Opacity="0.4"
+                               HorizontalAlignment="Left" Margin="0,12,0,0"/>
+                </StackPanel>
+
+                <!-- Navigation Card -->
+                <Border Grid.Row="1"
+                        CornerRadius="14"
+                        BoxShadow="0 2 20 #10000000"
+                        BorderBrush="{DynamicResource CardBorderBrush}"
+                        BorderThickness="1"
+                        Background="{DynamicResource GlassSidebarBrush}">
+                    <ListBox x:Name="NavListBox"
+                             SelectedIndex="{Binding SelectedNavIndex}"
+                             SelectionChanged="NavListBox_SelectionChanged"
+                             Margin="12,12,12,12"
+                             Background="Transparent">
+                        <ListBox.Styles>
+                            <!-- Kill Fluent ListBox's internal ScrollViewer background -->
+                            <Style Selector="ListBox ScrollViewer">
+                                <Setter Property="Background" Value="Transparent"/>
+                            </Style>
+                            <Style Selector="ListBoxItem">
+                                <Setter Property="CornerRadius" Value="10"/>
+                                <Setter Property="Padding" Value="12,10"/>
+                                <Setter Property="Margin" Value="0,2"/>
+                                <Setter Property="FontSize" Value="14"/>
+                            </Style>
+                            <Style Selector="ListBoxItem:selected">
+                                <Setter Property="Background" Value="Transparent"/>
+                            </Style>
+                            <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+                                <Setter Property="Background" Value="{DynamicResource SidebarSelectedBrush}"/>
+                            </Style>
+                            <Style Selector="ListBoxItem:selected TextBlock">
+                                <Setter Property="Foreground" Value="{DynamicResource SidebarSelectedTextBrush}"/>
+                            </Style>
+                            <Style Selector="ListBoxItem:selected PathIcon">
+                                <Setter Property="Foreground" Value="{DynamicResource SidebarSelectedTextBrush}"/>
+                            </Style>
+                        </ListBox.Styles>
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <PathIcon Width="20" Height="20"
+                                          Data="{StaticResource IconCalendar}"
+                                          VerticalAlignment="Center"
+                                          Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                <TextBlock Text="日历" VerticalAlignment="Center" FontWeight="Medium"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <PathIcon Width="20" Height="20"
+                                          Data="{StaticResource IconCountdown}"
+                                          VerticalAlignment="Center"
+                                          Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                <TextBlock Text="倒计时" VerticalAlignment="Center" FontWeight="Medium"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <PathIcon Width="20" Height="20"
+                                          Data="{StaticResource IconDateCalc}"
+                                          VerticalAlignment="Center"
+                                          Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                <TextBlock Text="纪念日" VerticalAlignment="Center" FontWeight="Medium"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <PathIcon Width="20" Height="20"
+                                          Data="{StaticResource IconYearlyOverview}"
+                                          VerticalAlignment="Center"
+                                          Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                <TextBlock Text="年度总览" VerticalAlignment="Center" FontWeight="Medium"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+                                <PathIcon Width="20" Height="20"
+                                          Data="{StaticResource IconSettings}"
+                                          VerticalAlignment="Center"
+                                          Foreground="{DynamicResource SystemControlForegroundBaseHighBrush}"/>
+                                <TextBlock Text="设置" VerticalAlignment="Center" FontWeight="Medium"/>
+                            </StackPanel>
+                        </ListBoxItem>
+                    </ListBox>
+                </Border>
+            </Grid>
+
+            <!-- Content Area - Liquid Glass -->
+            <Border Grid.Column="1" Margin="8,8,8,8"
+                    CornerRadius="14"
+                    BorderBrush="{DynamicResource CardBorderBrush}"
+                    BorderThickness="1"
+                    Background="{DynamicResource GlassCardBrush}"
+                    BoxShadow="0 2 20 #10000000">
+                <ContentControl Content="{Binding CurrentView}" Background="Transparent"/>
+            </Border>
+        </Grid>
+
+        <!-- Cmd+Q quit hint toast (WeChat-style) -->
+        <Border HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                Margin="0,0,0,60" ZIndex="999"
+                CornerRadius="8" Padding="16,8"
+                Background="#CC000000"
+                IsVisible="{Binding ShowQuitHint}">
+            <TextBlock Text="再按一次 ⌘Q 退出知时"
+                       Foreground="White" FontSize="13"/>
+        </Border>
+    </Grid>
+</Window>

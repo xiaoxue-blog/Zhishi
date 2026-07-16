@@ -1,0 +1,172 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Zhishi.ViewModels"
+             xmlns:ctrl="using:Zhishi.Views.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="600"
+             x:Class="Zhishi.Views.CountdownView"
+             x:DataType="vm:CountdownViewModel"
+             Background="Transparent">
+
+    <ScrollViewer>
+        <StackPanel Margin="32,28" Spacing="24" MaxWidth="560">
+
+            <!-- ═══ Header ═══ -->
+            <StackPanel Spacing="2">
+                <TextBlock Text="倒计时" FontSize="26" FontWeight="Bold"/>
+                <TextBlock Text="记录每一个值得期待的日子" FontSize="12" Opacity="0.35"/>
+            </StackPanel>
+
+            <!-- ═══ New countdown form ═══ -->
+            <Border CornerRadius="{StaticResource CardRadius}" Padding="20,18"
+                    Background="{DynamicResource GlassCardBrush}" BoxShadow="0 1 4 #10000000">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="{Binding FormTitle}" FontWeight="SemiBold" FontSize="14"/>
+
+                    <!-- Name -->
+                    <TextBox Text="{Binding NewName}" PlaceholderText="输入名称，如：春节、生日..."
+                             FontSize="15" FontWeight="Medium" Padding="10,10"/>
+
+                    <!-- Category chips -->
+                    <WrapPanel x:Name="FormCategoryPanel"/>
+
+                    <!-- Date picker: ScrollPicker year/month/day -->
+                    <StackPanel Spacing="4">
+                        <StackPanel Orientation="Horizontal" Spacing="3" HorizontalAlignment="Center">
+                            <ctrl:ScrollPicker ItemsSource="{Binding Years}"
+                                               SelectedItem="{Binding NewTargetYear}"
+                                               Width="62" Height="102"/>
+                            <TextBlock Text="年" VerticalAlignment="Center" Opacity="0.35" FontSize="11"/>
+                            <ctrl:ScrollPicker ItemsSource="{Binding Months}"
+                                               SelectedItem="{Binding NewTargetMonth}"
+                                               Width="46" Height="102"/>
+                            <TextBlock Text="月" VerticalAlignment="Center" Opacity="0.35" FontSize="11"/>
+                            <ctrl:ScrollPicker ItemsSource="{Binding NewTargetDays}"
+                                               SelectedItem="{Binding NewTargetDay}"
+                                               Width="46" Height="102"/>
+                            <TextBlock Text="日" VerticalAlignment="Center" Opacity="0.35" FontSize="11"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding IsEditing}">
+                        <Button Grid.Column="1" Content="取消编辑"
+                                Command="{Binding CancelEditCommand}"
+                                Padding="14,10" CornerRadius="10" FontSize="13"
+                                Classes="flat" Foreground="{StaticResource DangerBrush}"/>
+                    </Grid>
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                        <Button Content="重置" Command="{Binding ResetFormCommand}"
+                                Padding="14,7" CornerRadius="8" FontSize="13"
+                                Background="Transparent"
+                                Foreground="{StaticResource PrimaryBrush}"
+                                BorderBrush="{StaticResource PrimaryBrush}"
+                                BorderThickness="1"/>
+                        <Button Content="{Binding SubmitButtonText}" Command="{Binding SubmitCommand}"
+                                Classes="accent"
+                                Padding="14,7" CornerRadius="8" FontSize="13"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ═══ Filter chips ═══ -->
+            <WrapPanel x:Name="FilterChipsPanel"/>
+
+            <!-- ═══ Countdown list ═══ -->
+            <ItemsControl ItemsSource="{Binding FilteredItems}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border CornerRadius="12" Padding="0"
+                                Margin="0,0,0,10"
+                                Background="{DynamicResource GlassCardBrush}" BoxShadow="0 1 4 #10000000">
+                            <Grid ColumnDefinitions="4,*">
+                                <!-- Left accent bar -->
+                                <Border Grid.Column="0"
+                                        Background="{Binding AccentColor, Converter={StaticResource ColorToBrush}}"
+                                        CornerRadius="12,0,0,12" Width="4"/>
+
+                                <!-- Content -->
+                                <Grid Grid.Column="1" RowDefinitions="Auto,Auto"
+                                      Margin="16,14,12,10">
+                                    <!-- Top row: name + days + delete -->
+                                    <Grid Grid.Row="0" ColumnDefinitions="*,Auto,Auto">
+                                        <StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding TargetDateDisplay}"
+                                                       FontSize="12" Opacity="0.4"/>
+                                        </StackPanel>
+
+                                        <!-- Days remaining -->
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center"
+                                                    HorizontalAlignment="Right" Margin="0,0,6,0">
+                                            <StackPanel Orientation="Horizontal" Spacing="2"
+                                                        HorizontalAlignment="Right">
+                                                <TextBlock Text="{Binding DaysRemaining}"
+                                                           FontSize="{Binding ShowDaysUnit, Converter={StaticResource BoolToDaysFontSize}}"
+                                                           FontWeight="Heavy"
+                                                           Foreground="{Binding AccentColor, Converter={StaticResource ColorToBrush}}"/>
+                                                <TextBlock Text="天"
+                                                           FontSize="13" FontWeight="SemiBold"
+                                                           Foreground="{Binding AccentColor, Converter={StaticResource ColorToBrush}}"
+                                                           VerticalAlignment="Bottom" Margin="0,0,0,4"
+                                                           IsVisible="{Binding ShowDaysUnit}"/>
+                                            </StackPanel>
+                                            <TextBlock Text="{Binding RemainingText}"
+                                                       FontSize="11" Opacity="0.4"
+                                                       HorizontalAlignment="Right"
+                                                       IsVisible="{Binding RemainingText, Converter={StaticResource StringIsNotEmpty}}"/>
+                                        </StackPanel>
+
+                                        <!-- Edit + Delete, top-right -->
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2"
+                                                    VerticalAlignment="Top">
+                                            <Button Padding="3,3" CornerRadius="4" Classes="flat"
+                                                    Command="{Binding $parent[UserControl].((vm:CountdownViewModel)DataContext).EditCountdownCommand}"
+                                                    CommandParameter="{Binding Id}">
+                                                <PathIcon Width="12" Height="12"
+                                                          Data="{StaticResource IconEdit}" Opacity="0.25"/>
+                                            </Button>
+                                            <Button Padding="3,3" CornerRadius="4" Classes="flat"
+                                                    Command="{Binding $parent[UserControl].((vm:CountdownViewModel)DataContext).RemoveCountdownCommand}"
+                                                    CommandParameter="{Binding Id}">
+                                                <PathIcon Width="12" Height="12"
+                                                          Data="{StaticResource IconClose}" Opacity="0.2"/>
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Bottom row: urgency badge + category badge -->
+                                    <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+                                        <Border CornerRadius="4"
+                                                Padding="6,2" HorizontalAlignment="Left"
+                                                Background="{Binding AccentBg, Converter={StaticResource ColorToBrush}}"
+                                                IsVisible="{Binding UrgencyLabel, Converter={StaticResource StringIsNotEmpty}}">
+                                            <TextBlock Text="{Binding UrgencyLabel}"
+                                                       FontSize="10" FontWeight="Medium"
+                                                       Foreground="{Binding AccentColor, Converter={StaticResource ColorToBrush}}"/>
+                                        </Border>
+                                        <Border CornerRadius="4" Padding="6,2"
+                                                Background="{DynamicResource SubtleOverlayBrush}">
+                                            <TextBlock Text="{Binding Category}" FontSize="10" Opacity="0.45"/>
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- ═══ Empty state ═══ -->
+            <Border IsVisible="{Binding HasItems, Converter={StaticResource InvertBool}}"
+                    CornerRadius="12" Padding="48,40" Background="{DynamicResource GlassCardBrush}">
+                <StackPanel HorizontalAlignment="Center" Spacing="10">
+                    <PathIcon Width="44" Height="44" Data="{StaticResource IconCountdown}" Opacity="0.12"/>
+                    <TextBlock Text="还没有倒计时" FontSize="14" Opacity="0.35" HorizontalAlignment="Center"/>
+                    <TextBlock Text="在上方添加一个，开始倒数吧" FontSize="12" Opacity="0.2" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

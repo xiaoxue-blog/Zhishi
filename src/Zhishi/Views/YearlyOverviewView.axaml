@@ -1,0 +1,150 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Zhishi.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="600"
+             x:Class="Zhishi.Views.YearlyOverviewView"
+             x:DataType="vm:YearlyOverviewViewModel"
+             Background="Transparent">
+
+    <ScrollViewer>
+        <StackPanel Margin="32,28" Spacing="20" MaxWidth="560">
+
+            <!-- Header -->
+            <StackPanel Spacing="2">
+                <TextBlock Text="年度总览" FontSize="26" FontWeight="Bold"/>
+                <TextBlock Text="{Binding Subtitle}" FontSize="12" Opacity="0.35"/>
+            </StackPanel>
+
+            <!-- Toggle: 即将到来 / 全年 -->
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Content="即将到来" Padding="12,6" CornerRadius="8" FontSize="12"
+                        Background="{Binding ShowUpcomingOnly, Converter={StaticResource BoolToModeBg}}"
+                        Foreground="{Binding ShowUpcomingOnly, Converter={StaticResource BoolToModeFg}}"
+                        Command="{Binding ToggleUpcomingCommand}"/>
+                <Button Content="全年" Padding="12,6" CornerRadius="8" FontSize="12"
+                        Background="{Binding ShowUpcomingOnly, Converter={StaticResource BoolToInvertedModeBg}}"
+                        Foreground="{Binding ShowUpcomingOnly, Converter={StaticResource BoolToInvertedModeFg}}"
+                        Command="{Binding ToggleAllCommand}"/>
+            </StackPanel>
+
+            <!-- Category filter chips -->
+            <WrapPanel x:Name="FilterChipsPanel"
+                       IsVisible="{Binding HasFilterCategories}"/>
+
+            <!-- Month groups -->
+            <ItemsControl ItemsSource="{Binding MonthGroups}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:MonthGroup">
+                        <StackPanel Spacing="8" Margin="0,0,0,16">
+                            <!-- Month header -->
+                            <TextBlock Text="{Binding MonthLabel}" FontSize="16" FontWeight="SemiBold"
+                                       Opacity="0.6" Margin="0,4,0,0"/>
+
+                            <!-- Events in this month -->
+                            <ItemsControl ItemsSource="{Binding Events}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:YearlyEventItem">
+                                        <Border CornerRadius="12" Padding="0"
+                                                Margin="0,0,0,8"
+                                                Background="{DynamicResource GlassCardBrush}"
+                                                BoxShadow="0 1 4 #10000000">
+                                            <ToolTip.Tip>
+                                                <StackPanel Spacing="4" MaxWidth="260">
+                                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13"/>
+                                                    <TextBlock Text="{Binding DateDisplay}" FontSize="11" Opacity="0.6"/>
+                                                    <TextBlock Text="{Binding TimeDisplay}" FontSize="11" Opacity="0.6"
+                                                               IsVisible="{Binding HasTimeDisplay}"/>
+                                                    <Border Height="1" Background="{DynamicResource DividerBrush}" Margin="0,4"
+                                                            IsVisible="{Binding HasDescription}"/>
+                                                    <TextBlock Text="{Binding Description}" FontSize="11" Opacity="0.7"
+                                                               TextWrapping="Wrap"
+                                                               IsVisible="{Binding HasDescription}"/>
+                                                    <StackPanel Orientation="Horizontal" Spacing="4"
+                                                                IsVisible="{Binding HasLocation}">
+                                                        <TextBlock Text="📍" FontSize="11"/>
+                                                        <TextBlock Text="{Binding Location}" FontSize="11" Opacity="0.5"/>
+                                                    </StackPanel>
+                                                    <TextBlock Text="{Binding TypeLabel}" FontSize="11"
+                                                               Foreground="{Binding TypeBadgeFg, Converter={StaticResource ColorToBrush}}"
+                                                               IsVisible="{Binding HasTypeLabel}"/>
+                                                    <TextBlock Text="{Binding DaysText}" FontSize="11" FontWeight="Medium"
+                                                               Foreground="{Binding Color, Converter={StaticResource ColorToBrush}}"
+                                                               IsVisible="{Binding HasDaysText}"/>
+                                                    <TextBlock Text="{Binding NextDaysText}" FontSize="11" Opacity="0.6"
+                                                               IsVisible="{Binding IsAnniversary}"/>
+                                                </StackPanel>
+                                            </ToolTip.Tip>
+                                            <Grid ColumnDefinitions="4,*,Auto">
+                                                <!-- Left color bar -->
+                                                <Border Grid.Column="0"
+                                                        Background="{Binding Color, Converter={StaticResource ColorToBrush}}"
+                                                        CornerRadius="12,0,0,12" Width="4"/>
+
+                                                <!-- Content -->
+                                                <StackPanel Grid.Column="1" Spacing="3"
+                                                            VerticalAlignment="Center" Margin="16,12,8,12">
+                                                    <TextBlock Text="{Binding Title}"
+                                                               FontSize="14" FontWeight="SemiBold"/>
+                                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                                        <TextBlock Text="{Binding DateDisplay}"
+                                                                   FontSize="12" Opacity="0.4"/>
+                                                        <TextBlock Text="{Binding TimeDisplay}"
+                                                                   FontSize="12" Opacity="0.4"
+                                                                   IsVisible="{Binding TimeDisplay, Converter={StaticResource StringIsNotEmpty}}"/>
+                                                        <Border CornerRadius="4" Padding="6,2"
+                                                                Background="{Binding TypeBadgeBg, Converter={StaticResource ColorToBrush}}"
+                                                                IsVisible="{Binding HasTypeLabel}">
+                                                            <TextBlock Text="{Binding TypeLabel}"
+                                                                       FontSize="10" FontWeight="Medium"
+                                                                       Foreground="{Binding TypeBadgeFg, Converter={StaticResource ColorToBrush}}"/>
+                                                        </Border>
+                                                    </StackPanel>
+                                                    <StackPanel Orientation="Horizontal" Spacing="12"
+                                                                IsVisible="{Binding HasDaysText}">
+                                                        <TextBlock Text="{Binding DaysText}"
+                                                                   FontSize="12" FontWeight="Medium"
+                                                                   Foreground="{Binding Color, Converter={StaticResource ColorToBrush}}"/>
+                                                        <TextBlock Text="{Binding NextDaysText}"
+                                                                   FontSize="12" Opacity="0.6"
+                                                                   IsVisible="{Binding IsAnniversary}"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+
+                                                <!-- Right: delete -->
+                                                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="4"
+                                                            VerticalAlignment="Center" Margin="0,0,10,0">
+                                                    <Button Padding="4,4" CornerRadius="4" Classes="flat"
+                                                            VerticalAlignment="Center"
+                                                            Command="{Binding $parent[UserControl].((vm:YearlyOverviewViewModel)DataContext).DeleteEventCommand}"
+                                                            CommandParameter="{Binding EventId}">
+                                                        <PathIcon Width="12" Height="12"
+                                                                  Data="{StaticResource IconClose}" Opacity="0.2"/>
+                                                    </Button>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Empty state -->
+            <Border IsVisible="{Binding HasEvents, Converter={StaticResource InvertBool}}"
+                    CornerRadius="12" Padding="48,40" Background="{DynamicResource GlassCardBrush}"
+                    IsHitTestVisible="False">
+                <StackPanel HorizontalAlignment="Center" Spacing="10">
+                    <PathIcon Width="44" Height="44" Data="{StaticResource IconCalendar}" Opacity="0.12"/>
+                    <TextBlock Text="今年还没有事件" FontSize="14" Opacity="0.35" HorizontalAlignment="Center"/>
+                    <TextBlock Text="在日历中添加事件，它们会出现在这里" FontSize="12" Opacity="0.2"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

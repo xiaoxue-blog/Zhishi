@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Zhishi.ViewModels"
+             xmlns:ctrl="using:Zhishi.Views.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+             x:Class="Zhishi.Views.WeekTimelineView"
+             x:DataType="vm:CalendarViewModel"
+             Background="Transparent">
+
+    <DockPanel Margin="20,16">
+        <!-- Header -->
+        <Border DockPanel.Dock="Top" Margin="0,0,0,12">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8">
+                    <Button Command="{Binding PreviousPeriodCommand}" Content="◀"
+                            FontSize="16" Padding="8,4" Background="Transparent"/>
+                    <TextBlock Text="{Binding HeaderText}" FontSize="20" FontWeight="SemiBold"
+                               VerticalAlignment="Center" MinWidth="250"/>
+                    <Button Command="{Binding NextPeriodCommand}" Content="▶"
+                            FontSize="16" Padding="8,4" Background="Transparent"/>
+                    <Button Command="{Binding GoToTodayCommand}" Content="今天"
+                            Margin="12,0" Padding="12,6"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+                    <Button Content="＋ 新建事件" Command="{Binding CreateEventCommand}"
+                            Padding="12,6" Background="{DynamicResource SystemAccentColor}" Foreground="White"/>
+                    <Border Width="1" Background="{DynamicResource SystemControlForegroundBaseMediumLowBrush}" Margin="4,2"/>
+                    <Button Content="月" Command="{Binding SwitchToMonthCommand}" Padding="10,6"/>
+                    <Button Content="周" Command="{Binding SwitchToWeekCommand}" Padding="10,6"/>
+                    <Button Content="日" Command="{Binding SwitchToDayCommand}" Padding="10,6"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Day headers -->
+        <Border DockPanel.Dock="Top">
+            <Grid ColumnDefinitions="56,*,*,*,*,*,*,*">
+                <TextBlock Grid.Column="0"/>
+                <TextBlock Grid.Column="1" Text="{Binding GridCells[0].Date, StringFormat='{}{0:ddd d}'}" HorizontalAlignment="Center" FontWeight="SemiBold" Padding="0,8"/>
+                <TextBlock Grid.Column="2" Text="{Binding GridCells[1].Date, StringFormat='{}{0:ddd d}'}" HorizontalAlignment="Center" FontWeight="SemiBold" Padding="0,8"/>
+                <TextBlock Grid.Column="3" Text="{Binding GridCells[2].Date, StringFormat='{}{0:ddd d}'}" HorizontalAlignment="Center" FontWeight="SemiBold" Padding="0,8"/>
+                <TextBlock Grid.Column="4" Text="{Binding GridCells[3].Date, StringFormat='{}{0:ddd d}'}" HorizontalAlignment="Center" FontWeight="SemiBold" Padding="0,8"/>
+                <TextBlock Grid.Column="5" Text="{Binding GridCells[4].Date, StringFormat='{}{0:ddd d}'}" HorizontalAlignment="Center" FontWeight="SemiBold" Padding="0,8"/>
+                <TextBlock Grid.Column="6" Text="{Binding GridCells[5].Date, StringFormat='{}{0:ddd d}'}" HorizontalAlignment="Center" FontWeight="SemiBold" Padding="0,8"/>
+                <TextBlock Grid.Column="7" Text="{Binding GridCells[6].Date, StringFormat='{}{0:ddd d}'}" HorizontalAlignment="Center" FontWeight="SemiBold" Padding="0,8"/>
+            </Grid>
+        </Border>
+
+        <!-- Timeline grid -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid ColumnDefinitions="56,*,*,*,*,*,*,*">
+                <!-- Hour labels column -->
+                <ctrl:TimelinePanel Grid.Column="0" HourHeight="60" StartHour="6" EndHour="23" MinHeight="1020"/>
+                <!-- Day columns - events will be populated dynamically -->
+                <ctrl:TimelinePanel Grid.Column="1" HourHeight="60" StartHour="6" EndHour="23" MinHeight="1020"/>
+                <ctrl:TimelinePanel Grid.Column="2" HourHeight="60" StartHour="6" EndHour="23" MinHeight="1020"/>
+                <ctrl:TimelinePanel Grid.Column="3" HourHeight="60" StartHour="6" EndHour="23" MinHeight="1020"/>
+                <ctrl:TimelinePanel Grid.Column="4" HourHeight="60" StartHour="6" EndHour="23" MinHeight="1020"/>
+                <ctrl:TimelinePanel Grid.Column="5" HourHeight="60" StartHour="6" EndHour="23" MinHeight="1020"/>
+                <ctrl:TimelinePanel Grid.Column="6" HourHeight="60" StartHour="6" EndHour="23" MinHeight="1020"/>
+                <ctrl:TimelinePanel Grid.Column="7" HourHeight="60" StartHour="6" EndHour="23" MinHeight="1020"/>
+            </Grid>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

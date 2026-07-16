@@ -1,0 +1,14 @@
+{
+  "appName": "知时",
+  "appNameEn": "Zhishi",
+  "version": "1.0.0",
+  "bundleId": "com.zhishi.app",
+  "tagline": "你的时间，值得被认真对待。",
+  "copyright": "© 2026 知时 Zhishi",
+  "description": "用心记录每一个值得铭记的日子",
+  "minMacOSVersion": "11.0",
+  "rid": "osx-arm64",
+  "executableName": "Zhishi",
+  "projectPath": "src/Zhishi",
+  "logoAsset": "src/Zhishi/Assets/ZhishiLogo.png"
+}
