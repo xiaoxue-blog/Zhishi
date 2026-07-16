@@ -33,4 +33,5 @@ project.fragment.lock.json
 *.dmg
 
 # Claude Code
+CLAUDE.md
 .claude/
